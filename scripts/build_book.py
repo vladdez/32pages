@@ -9,8 +9,20 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '32 страницы о моем отце.md'
 
+VIDEO_DIR = ROOT / 'assets/images/chapters/mp4'
+
 def chapter_image(date, images):
     record = images.get(date, {})
+    video = VIDEO_DIR / f'{date}.mp4'
+    if video.is_file():
+        src = '../assets/images/chapters/mp4/' + quote(video.name)
+        label = record.get('alt') or f'Видео к главе «{date}»'
+        # Controls are the no-JavaScript fallback; book.js swaps them for a silent loop while the video is on screen.
+        visual = f'<video src="{html.escape(src, quote=True)}" aria-label="{html.escape(label, quote=True)}" muted loop playsinline controls preload="metadata"></video>'
+        caption = record.get('caption', '')
+        if caption:
+            visual += f'<figcaption>{html.escape(caption)}</figcaption>'
+        return f'          <figure class="chapter-image" data-chapter="{html.escape(date, quote=True)}">{visual}</figure>'
     filename = record.get('file', '')
     directory = (ROOT / 'assets/images/chapters').resolve()
     candidate = (directory / filename).resolve()

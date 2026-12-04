@@ -104,7 +104,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 /* Chapter images follow the author's date heading, without altering the manuscript. */
 
 .chapter-image { margin: 0 0 1.6em; break-inside: avoid; }
-.chapter-image img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: var(--secondary); }
+.chapter-image img, .chapter-image video { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: var(--secondary); }
 .chapter-image figcaption { margin-top: 12px; font: 11px/1.7 var(--ui); color: var(--muted); }
 .chapter-image-placeholder { display: flex; justify-content: center; align-items: center; gap: 8px; width: min(100%, 220px); min-height: 28px; margin-inline: auto; border: 1px solid var(--border); background: transparent; color: var(--muted); text-align: center; padding: 4px 8px; font: 9px/1.5 var(--ui); }
 .chapter-image-placeholder > span:first-child { font: 14px var(--heading); color: var(--brown); }

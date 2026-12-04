@@ -236,6 +236,22 @@
       go(validSavedPage);
     });
   }
+  // Chapter videos loop silently only while on screen; with reduced motion they keep their controls and wait for the reader.
+  const videos = [...document.querySelectorAll('.chapter-image video')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (videos.length && 'IntersectionObserver' in window && !reducedMotion.matches) {
+    const visible = new Set();
+    const sync = () => videos.forEach(video => {
+      if (visible.has(video) && !document.hidden) video.play().catch(() => { video.controls = true; });
+      else video.pause();
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
+      sync();
+    }, { threshold: 0.25 });
+    videos.forEach(video => { video.controls = false; observer.observe(video); });
+    document.addEventListener('visibilitychange', sync);
+  }
   applySize();
   body.classList.add('reader-ready');
   setContentsOpen(false);

@@ -95,6 +95,9 @@ for path, page in parsed.items():
 for path in (ROOT / 'assets/css').glob('*.css'):
     for asset in re.findall(r'url\([\'\"]?([^\)\'\"]+)', path.read_text()):
         assert (path.parent / asset).is_file(), f'Missing CSS asset: {asset}'
+chapter_dates = {text for _, text in expected_chapters}
+for video in builder.VIDEO_DIR.glob('*.mp4'):
+    assert video.stem in chapter_dates, f'Video name does not match any chapter date: {video.name}'
 assert 'Текст книги будет добавлен' not in ''.join(parsed[ROOT / 'index.html'].text)
 assert not any(link in ['#archive', '#between-lines'] for link in parsed[ROOT / 'index.html'].links)
 print('PASS: all 32 HTML pages match Markdown block for block; contents, local links and assets are valid.')
