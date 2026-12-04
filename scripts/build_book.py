@@ -102,7 +102,9 @@ def build():
         rendered = []
         for tag, text in blocks:
             attributes = ' class="chapter-date"' if tag == 'h3' and text in dates else ''
-            rendered.append(f'          <{tag}{attributes}>{html.escape(text)}</{tag}>')
+            # A single line break inside a paragraph (dialogue, messages) stays a line break on the page.
+            body = '<br>\n'.join(html.escape(line) for line in text.split('\n'))
+            rendered.append(f'          <{tag}{attributes}>{body}</{tag}>')
             if tag == 'h3' and text in dates:
                 rendered.append(chapter_image(text, images))
         content = '\n'.join(rendered)
