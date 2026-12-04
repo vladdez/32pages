@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+import struct
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,18 +12,49 @@ SOURCE = ROOT / '32 страницы о моем отце.md'
 
 VIDEO_DIR = ROOT / 'assets/images/chapters/mp4'
 
+def video_size(path):
+    """Width and height of the first video track, read from the MP4 boxes (moov/trak/mdia/minf/stbl/stsd)."""
+    data = path.read_bytes()
+    def boxes(start, end):
+        while start + 8 <= end:
+            size, kind = struct.unpack('>I4s', data[start:start + 8])
+            header = 8
+            if size == 1:
+                size, header = struct.unpack('>Q', data[start + 8:start + 16])[0], 16
+            elif size == 0:
+                size = end - start
+            if size < header:
+                return
+            yield kind, start + header, start + size
+            start += size
+    def find(start, end):
+        for kind, body, stop in boxes(start, end):
+            if kind in (b'moov', b'trak', b'mdia', b'minf', b'stbl'):
+                found = find(body, stop)
+                if found:
+                    return found
+            elif kind == b'stsd' and data[body + 12:body + 16] in (b'avc1', b'avc3', b'hvc1', b'hev1', b'av01', b'vp09'):
+                return struct.unpack('>HH', data[body + 16 + 24:body + 16 + 28])
+        return None
+    return find(0, len(data))
+
 def chapter_image(date, images):
     record = images.get(date, {})
     video = VIDEO_DIR / f'{date}.mp4'
     if video.is_file():
         src = '../assets/images/chapters/mp4/' + quote(video.name)
         label = record.get('alt') or f'Видео к главе «{date}»'
+        size = video_size(video)
+        dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ''
+        # Portrait videos float right and the chapter text wraps around them, like square text wrapping in Word.
+        # Landscape videos extend past the text margins to the edges of the page.
+        portrait = (' is-portrait' if size[1] > size[0] else ' is-landscape') if size else ''
         # Controls are the no-JavaScript fallback; book.js swaps them for a silent loop while the video is on screen.
-        visual = f'<video src="{html.escape(src, quote=True)}" aria-label="{html.escape(label, quote=True)}" muted loop playsinline controls preload="metadata"></video>'
+        visual = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" muted loop playsinline controls preload="metadata"></video>'
         caption = record.get('caption', '')
         if caption:
             visual += f'<figcaption>{html.escape(caption)}</figcaption>'
-        return f'          <figure class="chapter-image" data-chapter="{html.escape(date, quote=True)}">{visual}</figure>'
+        return f'          <figure class="chapter-image{portrait}" data-chapter="{html.escape(date, quote=True)}">{visual}</figure>'
     filename = record.get('file', '')
     directory = (ROOT / 'assets/images/chapters').resolve()
     candidate = (directory / filename).resolve()
