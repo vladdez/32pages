@@ -208,7 +208,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 /* Background sound: a small switch under the reading-settings tab. */
 .reader-body .sound-toggle { position: fixed; z-index: 31; top: calc(max(80px, env(safe-area-inset-top)) + 52px); right: 0; width: 44px; min-height: 44px; padding: 8px 4px; display: grid; place-items: center; border-right: 0; border-radius: 6px 0 0 6px; background: var(--paper); color: var(--muted); }
 .reader-body .sound-toggle:hover { background: var(--background); color: var(--accent); }
-.sound-toggle .sound-waves { display: none; }
 .sound-toggle[aria-pressed="true"] { color: var(--accent); }
-.sound-toggle[aria-pressed="true"] .sound-waves { display: inline; }
 .sound-toggle[aria-pressed="true"] .sound-off { display: none; }
+.sound-off-gap { stroke: var(--paper); }
+.sound-toggle:hover .sound-off-gap { stroke: var(--background); }
