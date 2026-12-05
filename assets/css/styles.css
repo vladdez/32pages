@@ -176,3 +176,4 @@
 @media (max-width: 760px) {
   .hero .archive-composition { max-width: 330px; }
 }
+.hero .photo-mount { padding-bottom: 12px; }
