@@ -48,6 +48,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .book-page { --page-pad: 66px; padding: 44px var(--page-pad) 30px; margin-bottom: 32px; background: var(--paper) url('../images/paper-grain.png'); background-blend-mode: soft-light; border: 1px solid var(--border); scroll-margin-top: 20px; overflow-wrap: anywhere; }
 .page-content { max-width: 700px; margin: 0 auto; font: var(--reading-size)/1.8 var(--body); }
 .page-content p { margin: 0 0 1em; }
+/* Verse: each stanza is a left-aligned block of lines, centred on the page, in italics. */
+.page-content p.poem { width: fit-content; max-width: 100%; margin: 0 auto 1em; padding-inline: 1em; font-style: italic; line-height: 1.75; }
+.page-content p:not(.poem) + p.poem { margin-top: 1.4em; }
+.page-content p.poem:has(+ p:not(.poem)) { margin-bottom: 1.6em; }
 .page-content blockquote {
   margin: 1.2em auto 1.6em;
   padding: 0 1.5em;

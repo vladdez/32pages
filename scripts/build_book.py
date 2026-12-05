@@ -83,7 +83,8 @@ def chapter_image(date, images):
     image_class = 'chapter-image' if has_image else 'chapter-image is-empty'
     return f'          <figure class="{image_class}" data-chapter="{html.escape(date, quote=True)}">{visual}</figure>'
 
-def read_pages():
+def read_pages(with_kinds=False):
+    """Pages as lists of (tag, text) blocks; with_kinds adds a third item: 'poem' for verse (lines starting with '>'), else ''."""
     source = SOURCE.read_text(encoding='utf-8')
     chunks = re.split(r'^## Страница (\d+)\s*\n', source, flags=re.M)
     pages = []
@@ -93,25 +94,29 @@ def read_pages():
         blocks = []
         for block in re.split(r'\n\s*\n', body):
             if block.startswith('### '):
-                blocks.append(('h3', block[4:]))
+                blocks.append(('h3', block[4:], '') if with_kinds else ('h3', block[4:]))
+            elif all(line.startswith('>') for line in block.split('\n')):
+                # A stanza of verse: each "> " line stays its own line.
+                verse = '\n'.join(line[1:].strip() for line in block.split('\n'))
+                blocks.append(('p', verse, 'poem') if with_kinds else ('p', verse))
             elif block.strip():
-                blocks.append(('p', block))
+                blocks.append(('p', block, '') if with_kinds else ('p', block))
         pages.append((number, blocks))
     if not pages or [number for number, _ in pages] != list(range(1, len(pages) + 1)):
         raise ValueError('Нумерация в Markdown должна идти подряд, начиная с 1.')
     return pages
 
 def build():
-    pages = read_pages()
+    pages = read_pages(with_kinds=True)
     images_path = ROOT / 'content/chapter-images.json'
     images = json.loads(images_path.read_text(encoding='utf-8')) if images_path.exists() else {}
     articles, toc, options = [], [], []
     for number, blocks in pages:
-        headings = [text for tag, text in blocks if tag == 'h3']
+        headings = [text for tag, text, _ in blocks if tag == 'h3']
         dates = [h for h in headings if re.fullmatch(r'\d{1,2} [а-яё]+', h)]
         rendered = []
-        for tag, text in blocks:
-            attributes = ' class="chapter-date"' if tag == 'h3' and text in dates else ''
+        for tag, text, kind in blocks:
+            attributes = ' class="chapter-date"' if tag == 'h3' and text in dates else ' class="poem"' if kind == 'poem' else ''
             # A single line break inside a paragraph (dialogue, messages) stays a line break on the page.
             body = '<br>\n'.join(html.escape(line) for line in text.split('\n'))
             rendered.append(f'          <{tag}{attributes}>{body}</{tag}>')
