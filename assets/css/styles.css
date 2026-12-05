@@ -154,8 +154,9 @@
 .foreword-memory { color: var(--accent); hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
 .foreword-end { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 38px; }
 .foreword-ornament { font: 26px/1 var(--heading); color: var(--brown); }
-.foreword-link { font: 13px var(--ui); letter-spacing: .04em; color: var(--muted); }
-.foreword-link:hover { color: var(--accent); }
+.foreword-link { gap: 14px; padding: 10px 2px; font: 500 15px var(--ui); letter-spacing: .05em; color: var(--accent); border-bottom: 1px solid var(--accent); transition: gap .2s, color .2s; }
+.foreword-link span { font-size: 19px; line-height: 1; }
+.foreword-link:hover { color: #593a36; gap: 20px; }
 @media (max-width: 760px) {
   .foreword { padding-block: 24px 40px; }
   .foreword-sheet { padding: 40px 26px 34px; }
