@@ -23,6 +23,8 @@
     </nav>
   </aside>
   <button class="settings-toggle" id="settings-toggle" type="button" aria-controls="reading-settings" aria-expanded="false" aria-label="Открыть настройки чтения" title="Настройки чтения" hidden>Aa</button>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Включить фоновый звук" title="Фоновый звук" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="sound-waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <audio id="background-sound" src="../assets/audio/background.mp3" loop preload="none"></audio>
   <aside class="reading-settings" id="reading-settings" aria-label="Настройки чтения" hidden inert>
     <div class="mode-control">
       <div class="mode-heading"><span>Режим чтения</span><button id="settings-close" type="button" aria-label="Закрыть настройки чтения">×</button></div>

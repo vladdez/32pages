@@ -258,6 +258,44 @@
     document.addEventListener('visibilitychange', sync);
     ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(type => window.addEventListener(type, sync, { passive: true }));
   }
+  // Background sound: off by default, loops while on, fades in and out, pauses while the tab is hidden.
+  const sound = byId('background-sound');
+  const soundToggle = byId('sound-toggle');
+  if (sound && soundToggle) {
+    let soundOn = false;
+    let fadeTimer = 0;
+    const fade = (target, done) => {
+      clearInterval(fadeTimer);
+      const start = sound.volume;
+      const began = Date.now();
+      fadeTimer = setInterval(() => {
+        const t = Math.min(1, (Date.now() - began) / 700);
+        sound.volume = start + (target - start) * t;
+        if (t < 1) return;
+        clearInterval(fadeTimer);
+        if (done) done();
+      }, 30);
+    };
+    const setSound = on => {
+      soundOn = on;
+      soundToggle.setAttribute('aria-pressed', String(on));
+      soundToggle.setAttribute('aria-label', on ? 'Выключить фоновый звук' : 'Включить фоновый звук');
+      if (on) {
+        sound.volume = 0;
+        sound.play().catch(() => setSound(false));
+        fade(1);
+      } else {
+        fade(0, () => sound.pause());
+      }
+    };
+    soundToggle.addEventListener('click', () => setSound(!soundOn));
+    document.addEventListener('visibilitychange', () => {
+      if (!soundOn) return;
+      if (document.hidden) sound.pause();
+      else sound.play().catch(() => {});
+    });
+    soundToggle.hidden = false;
+  }
   applySize();
   body.classList.add('reader-ready');
   setContentsOpen(false);

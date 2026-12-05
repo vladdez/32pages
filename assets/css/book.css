@@ -186,7 +186,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 @media (max-width: 600px) {
   .reader-ready .book-pages, .reader-ready[data-mode="paged"] .book-pages { width: calc(100% - 56px); margin-left: 44px; margin-right: 12px; }
 }
-@media print { .contents, .contents-toggle, .reading-settings, .settings-toggle { display: none !important; } }
+@media print { .contents, .contents-toggle, .reading-settings, .settings-toggle, .sound-toggle { display: none !important; } }
 
 @media (max-width: 420px) { .reader-header .wordmark > span:last-child { display: none; } }
 
@@ -204,3 +204,11 @@ progress::-moz-progress-bar { background: var(--accent); }
   .chapter-image.is-portrait { float: none; width: min(100%, 300px); margin: 0 auto 1.6em; }
 }
 .page-content .chapter-date { text-align: center; font: 500 clamp(36px, 3.4vw, 48px)/1.2 var(--heading); margin: 0 0 14px; }
+
+/* Background sound: a small switch under the reading-settings tab. */
+.reader-body .sound-toggle { position: fixed; z-index: 31; top: calc(max(80px, env(safe-area-inset-top)) + 52px); right: 0; width: 44px; min-height: 44px; padding: 8px 4px; display: grid; place-items: center; border-right: 0; border-radius: 6px 0 0 6px; background: var(--paper); color: var(--muted); }
+.reader-body .sound-toggle:hover { background: var(--background); color: var(--accent); }
+.sound-toggle .sound-waves { display: none; }
+.sound-toggle[aria-pressed="true"] { color: var(--accent); }
+.sound-toggle[aria-pressed="true"] .sound-waves { display: inline; }
+.sound-toggle[aria-pressed="true"] .sound-off { display: none; }
