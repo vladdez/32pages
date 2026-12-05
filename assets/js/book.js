@@ -236,21 +236,27 @@
       go(validSavedPage);
     });
   }
-  // Chapter videos loop silently only while on screen; with reduced motion they keep their controls and wait for the reader.
+  // Chapter videos have no controls and loop silently only while on screen. If the browser
+  // blocks or interrupts autoplay, they retry on the reader's next tap, key or scroll.
+  // With reduced motion they do not start on their own; a tap plays or pauses them.
   const videos = [...document.querySelectorAll('.chapter-image video')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (videos.length && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  videos.forEach(video => { video.controls = false; });
+  if (videos.length && reducedMotion.matches) {
+    videos.forEach(video => video.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); }));
+  } else if (videos.length && 'IntersectionObserver' in window) {
     const visible = new Set();
     const sync = () => videos.forEach(video => {
-      if (visible.has(video) && !document.hidden) video.play().catch(() => { video.controls = true; });
+      if (visible.has(video) && !document.hidden) video.play().catch(() => {});
       else video.pause();
     });
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
       sync();
     }, { threshold: 0.25 });
-    videos.forEach(video => { video.controls = false; observer.observe(video); });
+    videos.forEach(video => observer.observe(video));
     document.addEventListener('visibilitychange', sync);
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(type => window.addEventListener(type, sync, { passive: true }));
   }
   applySize();
   body.classList.add('reader-ready');
