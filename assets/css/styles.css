@@ -173,7 +173,6 @@
 /* Cover drawing in the photo mount (portrait 3:4). */
 .hero .archive-composition { max-width: 400px; }
 .cover-image { display: block; width: 100%; height: auto; aspect-ratio: 904 / 1200; border: 1px solid #d3c8b5; background: #efe4d0; }
-.hero .archive-slip { bottom: 72px; right: -6px; }
 @media (max-width: 760px) {
   .hero .archive-composition { max-width: 330px; }
 }
