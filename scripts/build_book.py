@@ -50,7 +50,15 @@ def chapter_image(date, images):
         # Landscape videos extend past the text margins to the edges of the page.
         portrait = (' is-portrait' if size[1] > size[0] else ' is-landscape') if size else ''
         # No player controls: book.js plays the video as a silent loop while it is on screen.
-        visual = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" muted loop playsinline preload="metadata"></video>'
+        video_tag = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" muted loop playsinline preload="metadata"></video>'
+        # The generator's watermark sits in the bottom-right corner and scales with the shorter side
+        # (about 22% of it wide, 7% high). A soft paper-toned patch of that size covers it.
+        cover = ''
+        if size:
+            short = min(size)
+            cover_style = f'--mark-w:{0.34 * short / size[0] * 100:.2f}%;--mark-h:{0.13 * short / size[1] * 100:.2f}%'
+            cover = f'<span class="video-mark-cover" style="{cover_style}" aria-hidden="true"></span>'
+        visual = f'<span class="video-frame">{video_tag}{cover}</span>'
         caption = record.get('caption', '')
         if caption:
             visual += f'<figcaption>{html.escape(caption)}</figcaption>'

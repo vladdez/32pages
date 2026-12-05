@@ -212,3 +212,11 @@ progress::-moz-progress-bar { background: var(--accent); }
 .sound-toggle[aria-pressed="true"] .sound-off { display: none; }
 .sound-off-gap { stroke: var(--paper); }
 .sound-toggle:hover .sound-off-gap { stroke: var(--background); }
+
+/* Chapter videos: a soft paper-toned patch hides the generator watermark in the bottom-right corner. */
+.video-frame { position: relative; display: block; overflow: hidden; }
+.video-mark-cover { position: absolute; right: 0; bottom: 0; width: var(--mark-w, 26%); height: var(--mark-h, 10%); pointer-events: none;
+  background: color-mix(in srgb, #f1e6d3 55%, transparent);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, #000 62%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, #000 62%, transparent); mask-composite: intersect; }
