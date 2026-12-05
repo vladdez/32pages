@@ -113,3 +113,67 @@
 }
 
 .home-copyright { padding-block: 12px 20px; font: 9px/1.8 var(--ui); color: var(--muted); }
+
+/* Foreword: the author's note under the cover, set as a single sheet of paper. */
+.foreword { padding-block: 40px 56px; }
+.foreword-sheet {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 56px 64px 44px;
+  background: var(--paper);
+  border: 1px solid #ddd3c2;
+  box-shadow: 1px 4px 14px #2827240f;
+}
+.foreword-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #e6dccb;
+  pointer-events: none;
+}
+.foreword-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 36px; }
+.foreword-head h2 { margin: 0; font: italic 400 38px/1.1 var(--heading); letter-spacing: -.01em; color: var(--accent); }
+.foreword-rule { width: 42px; height: 1px; background: var(--brown); }
+.foreword-text p {
+  margin: 0;
+  font: 17px/1.85 var(--body);
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hanging-punctuation: first;
+}
+.foreword-text p + p { text-indent: 2em; margin-top: .35em; }
+.foreword-lead::first-letter {
+  float: left;
+  margin: 6px 10px 0 0;
+  font: 400 70px/.8 var(--heading);
+  color: var(--accent);
+}
+.foreword-text em { font-style: italic; }
+.foreword-memory { color: var(--accent); hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
+.foreword-end { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 38px; }
+.foreword-ornament { font: 26px/1 var(--heading); color: var(--brown); }
+.foreword-link { font: 13px var(--ui); letter-spacing: .04em; color: var(--muted); }
+.foreword-link:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .foreword { padding-block: 24px 40px; }
+  .foreword-sheet { padding: 40px 26px 34px; }
+  .foreword-sheet::before { inset: 7px; }
+  .foreword-head { margin-bottom: 26px; gap: 14px; }
+  .foreword-head h2 { font-size: 32px; }
+  .foreword-rule { width: 28px; }
+  .foreword-text p { font-size: 16px; line-height: 1.8; text-align: left; }
+  .foreword-lead::first-letter { font-size: 60px; margin-right: 8px; }
+}
+@media (max-width: 360px) {
+  .foreword-sheet { padding-inline: 20px; }
+}
+
+/* Cover drawing in the photo mount (portrait 3:4). */
+.hero .archive-composition { max-width: 400px; }
+.cover-image { display: block; width: 100%; height: auto; aspect-ratio: 904 / 1200; border: 1px solid #d3c8b5; background: #efe4d0; }
+.hero .archive-slip { bottom: 72px; right: -6px; }
+@media (max-width: 760px) {
+  .hero .archive-composition { max-width: 330px; }
+}
