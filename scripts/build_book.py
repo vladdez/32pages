@@ -49,8 +49,8 @@ def chapter_image(date, images):
         # Portrait videos float right and the chapter text wraps around them, like square text wrapping in Word.
         # Landscape videos extend past the text margins to the edges of the page.
         portrait = (' is-portrait' if size[1] > size[0] else ' is-landscape') if size else ''
-        # A regular player with sound: the reader starts it; book.js keeps only one playing at a time.
-        visual = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" playsinline controls preload="metadata"></video>'
+        # Controls are the no-JavaScript fallback; book.js swaps them for a silent loop while the video is on screen.
+        visual = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" muted loop playsinline controls preload="metadata"></video>'
         caption = record.get('caption', '')
         if caption:
             visual += f'<figcaption>{html.escape(caption)}</figcaption>'

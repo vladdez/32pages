@@ -236,21 +236,22 @@
       go(validSavedPage);
     });
   }
-  // Chapter videos are regular players with sound. Starting one pauses the others;
-  // a video pauses when it scrolls out of view or the tab is hidden.
+  // Chapter videos loop silently only while on screen; with reduced motion they keep their controls and wait for the reader.
   const videos = [...document.querySelectorAll('.chapter-image video')];
-  videos.forEach(video => video.addEventListener('play', () => {
-    videos.forEach(other => { if (other !== video) other.pause(); });
-  }));
-  if (videos.length && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (!entry.isIntersecting) entry.target.pause(); });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (videos.length && 'IntersectionObserver' in window && !reducedMotion.matches) {
+    const visible = new Set();
+    const sync = () => videos.forEach(video => {
+      if (visible.has(video) && !document.hidden) video.play().catch(() => { video.controls = true; });
+      else video.pause();
     });
-    videos.forEach(video => observer.observe(video));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
+      sync();
+    }, { threshold: 0.25 });
+    videos.forEach(video => { video.controls = false; observer.observe(video); });
+    document.addEventListener('visibilitychange', sync);
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) videos.forEach(video => video.pause());
-  });
   applySize();
   body.classList.add('reader-ready');
   setContentsOpen(false);
