@@ -213,10 +213,12 @@ progress::-moz-progress-bar { background: var(--accent); }
 .sound-off-gap { stroke: var(--paper); }
 .sound-toggle:hover .sound-off-gap { stroke: var(--background); }
 
-/* Chapter videos: a soft paper-toned patch hides the generator watermark in the bottom-right corner. */
+/* Chapter videos: a dark gradient along the bottom edge, like the shade under a video player's controls,
+   with a soft blur in the bottom-right corner underneath it, hides the generator watermark. */
 .video-frame { position: relative; display: block; overflow: hidden; }
-.video-mark-cover { position: absolute; right: 0; bottom: 0; width: var(--mark-w, 26%); height: var(--mark-h, 10%); pointer-events: none;
-  background: color-mix(in srgb, #f1e6d3 55%, transparent);
-  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+.video-mark-blur { position: absolute; right: 0; bottom: 0; width: var(--mark-w, 30%); height: var(--mark-h, 12%); pointer-events: none;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, #000 62%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, #000 62%, transparent); mask-composite: intersect; }
+.video-mark-cover { position: absolute; inset: auto 0 0 0; height: var(--shade-h, 22%); pointer-events: none;
+  background: linear-gradient(to top, rgb(20 18 16 / .72) 0%, rgb(20 18 16 / .55) 30%, rgb(20 18 16 / .24) 65%, transparent 100%); }

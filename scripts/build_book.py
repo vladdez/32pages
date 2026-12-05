@@ -52,12 +52,14 @@ def chapter_image(date, images):
         # No player controls: book.js plays the video as a silent loop while it is on screen.
         video_tag = f'<video src="{html.escape(src, quote=True)}"{dimensions} aria-label="{html.escape(label, quote=True)}" muted loop playsinline preload="metadata"></video>'
         # The generator's watermark sits in the bottom-right corner and scales with the shorter side
-        # (about 22% of it wide, 7% high). A soft paper-toned patch of that size covers it.
+        # (about 22% of it wide, 7% high). A soft blur covers that corner, and a dark shade along the
+        # bottom edge, about 22% of the shorter side tall, lies over it like a video player's control bar.
         cover = ''
         if size:
             short = min(size)
-            cover_style = f'--mark-w:{0.34 * short / size[0] * 100:.2f}%;--mark-h:{0.13 * short / size[1] * 100:.2f}%'
-            cover = f'<span class="video-mark-cover" style="{cover_style}" aria-hidden="true"></span>'
+            blur_style = f'--mark-w:{0.34 * short / size[0] * 100:.2f}%;--mark-h:{0.13 * short / size[1] * 100:.2f}%'
+            cover = (f'<span class="video-mark-blur" style="{blur_style}" aria-hidden="true"></span>'
+                     f'<span class="video-mark-cover" style="--shade-h:{0.22 * short / size[1] * 100:.2f}%" aria-hidden="true"></span>')
         visual = f'<span class="video-frame">{video_tag}{cover}</span>'
         caption = record.get('caption', '')
         if caption:
